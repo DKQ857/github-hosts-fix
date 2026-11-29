@@ -60,7 +60,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 2. 先测当前状态，**已经能用就直接退出**（不乱改）；
 3. 拉取可信列表 `https://raw.hellogithub.com/hosts`，加上内置后备池与 `-ExtraIp`，去重；
 4. 用 TCP 443 预筛（600ms）过滤掉端口都不通的 IP；
-5. 对活着的 IP 做 `curl --resolve` 实测（每个 2 次），**必须 2/2 成功**才可作为候选；
+5. 对活着的 IP **先预热 1 次**（线路上首次握手经常失败，这是最容易误判的地方），再实测 3 次打分；**只要成功过就会落盘**，同分取最快；所有 IP 全失败才判「整域阻断」；
 6. 备份 `hosts.bak-yyyyMMdd-HHmmss` → 只替换 `github.com` 这一行 → `ipconfig /flushdns`；
 7. 用真实请求复验 3 次，打印成功率与备份文件名。
 
