@@ -1,5 +1,7 @@
 # github-hosts-fix
 
+**GitHub**：https://github.com/DKQ857/github-hosts-fix ｜ **Gitee 镜像（国内访问更快）**：https://gitee.com/authdkq/github-hosts-fix
+
 > 一个**只改 hosts** 的 GitHub 访问修复小工具。不提供、不包含、不依赖任何代理、VPN 或穿透通道。
 
 Windows 上访问 `github.com` 时不时打不开，多数情况是「域名被解析到不可用的 IP」或「当前线路上的某些 GitHub 边缘 IP 握手被丢」。这个脚本做两件事：
