@@ -1,0 +1,9 @@
+# hosts 备份（含主机名/IP 等本机信息，不要提交）
+hosts.bak-*
+hosts.bak.*
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
